@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Kanit", "Inter", sans-serif;
+
+  --color-day-canvas: #ffffff;
+  --color-day-surface: #fafbf9;
+  --color-day-border: #eaece9;
+  --color-moss-deep: #1c2e1e;
+  --color-moss-accent: #4d6d47;
+  --color-moss-muted: #5a635a;
+  --color-moss-subtle: #738273;
+
+  --color-night-canvas: #0b0f0c;
+  --color-night-surface: #131a14;
+  --color-night-ink: #e8efe9;
+  --color-night-sage: #88a882;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #1c2e1e;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #88a882 0%, #e8efe9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.moss-heading {
+  background: linear-gradient(180deg, #1c2e1e 0%, #4d6d47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
